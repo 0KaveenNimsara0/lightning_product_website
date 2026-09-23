@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { BagProvider } from './context/BagContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -13,7 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 export const App: React.FC = () => {
   return (
     <BagProvider>
-      <BrowserRouter>
+      <HashRouter>
         <ScrollToTop />
         <div className="flex flex-col min-h-screen bg-[#101110] text-[#F3EDE2] font-sans selection:bg-[#DDBA87]/30 selection:text-[#F3EDE2]">
           <Navbar />
@@ -29,7 +29,7 @@ export const App: React.FC = () => {
           <Footer />
           <BagDrawer />
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </BagProvider>
   );
 };

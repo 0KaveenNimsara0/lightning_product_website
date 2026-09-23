@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import { PRODUCTS, BRAND_STORY } from '../data/products';
 import { useBag } from '../context/BagContext';
+import { getAssetUrl } from '../lib/utils';
 
 export const HomePage: React.FC = () => {
   const { addItem } = useBag();
@@ -322,7 +323,7 @@ export const HomePage: React.FC = () => {
           {/* Large detail macro image */}
           <div className="lg:col-span-7 relative group overflow-hidden border border-[rgba(243,237,226,0.08)]">
             <img
-              src="/images/craftsmanship-detail.jpg"
+              src={getAssetUrl('images/craftsmanship-detail.jpg')}
               alt="Artisanal cast bronze texture and hand-chiseled brass seam"
               className="w-full h-[480px] lg:h-[580px] object-cover filter contrast-[1.05] brightness-95 group-hover:scale-105 transition-transform duration-1000"
             />
@@ -394,7 +395,7 @@ export const HomePage: React.FC = () => {
 
           <div className="relative w-full h-[500px] lg:h-[650px] overflow-hidden border border-[rgba(243,237,226,0.08)] group">
             <img
-              src="/images/living-space-dusk.jpg"
+              src={getAssetUrl('images/living-space-dusk.jpg')}
               alt="NOCTRA KORA lamp in quiet architectural dusk interior"
               className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-1000"
             />

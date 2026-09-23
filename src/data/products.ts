@@ -1,3 +1,5 @@
+import { getAssetUrl } from '../lib/utils';
+
 export interface FinishOption {
   id: string;
   name: string;
@@ -78,21 +80,21 @@ export const PRODUCTS: Product[] = [
         id: 'smoked-obsidian',
         name: 'Smoked Obsidian Bronze',
         colorCode: '#262423',
-        image: '/images/noctra-kora-obsidian.jpg',
+        image: getAssetUrl('images/noctra-kora-obsidian.jpg'),
         material: 'Hand-torched oxidized bronze with dark soot patina',
       },
       {
         id: 'raw-brass-travertine',
         name: 'Raw Brass & Travertine',
         colorCode: '#B89B66',
-        image: '/images/noctra-kora-brass.jpg',
+        image: getAssetUrl('images/noctra-kora-brass.jpg'),
         material: 'Natural brushed unlacquered brass with porous Roman travertine',
       },
       {
         id: 'verdigris-bronze',
         name: 'Verdigris Aged Patina',
         colorCode: '#3C4E49',
-        image: '/images/noctra-kora-patina.jpg',
+        image: getAssetUrl('images/noctra-kora-patina.jpg'),
         material: 'Cold chemical oxidation patina over forged architectural bronze',
       },
     ],
@@ -101,11 +103,11 @@ export const PRODUCTS: Product[] = [
     editorialNote:
       'Engineered without visible fasteners. The tactile rotary dimmer offers an analog resistance tuned to emulate the smooth feel of archival photographic lenses.',
     gallery: [
-      '/images/noctra-kora-obsidian.jpg',
-      '/images/noctra-kora-brass.jpg',
-      '/images/noctra-kora-patina.jpg',
-      '/images/craftsmanship-detail.jpg',
-      '/images/living-space-dusk.jpg',
+      getAssetUrl('images/noctra-kora-obsidian.jpg'),
+      getAssetUrl('images/noctra-kora-brass.jpg'),
+      getAssetUrl('images/noctra-kora-patina.jpg'),
+      getAssetUrl('images/craftsmanship-detail.jpg'),
+      getAssetUrl('images/living-space-dusk.jpg'),
     ],
     callouts: [
       {
@@ -157,7 +159,7 @@ export const PRODUCTS: Product[] = [
         id: 'blackened-bronze',
         name: 'Blackened Bronze Cast',
         colorCode: '#262423',
-        image: '/images/noctra-monolith-pendant.jpg',
+        image: getAssetUrl('images/noctra-monolith-pendant.jpg'),
         material: 'Deep blackened bronze casing with hand-chiseled interior cavity',
       },
     ],
@@ -166,9 +168,9 @@ export const PRODUCTS: Product[] = [
     editorialNote:
       'Designed to anchor communal tables and dining rituals with serene, focused geometry.',
     gallery: [
-      '/images/noctra-monolith-pendant.jpg',
-      '/images/craftsmanship-detail.jpg',
-      '/images/living-space-dusk.jpg',
+      getAssetUrl('images/noctra-monolith-pendant.jpg'),
+      getAssetUrl('images/craftsmanship-detail.jpg'),
+      getAssetUrl('images/living-space-dusk.jpg'),
     ],
   },
   {
@@ -203,7 +205,7 @@ export const PRODUCTS: Product[] = [
         id: 'slag-brass',
         name: 'Volcanic Iron & Brass',
         colorCode: '#3A3937',
-        image: '/images/noctra-luna-sconce.jpg',
+        image: getAssetUrl('images/noctra-luna-sconce.jpg'),
         material: 'High-texture sand-cast volcanic iron with satin brass reflection shield',
       },
     ],
@@ -212,9 +214,9 @@ export const PRODUCTS: Product[] = [
     editorialNote:
       'Can be installed in four rotational orientations (vertical, inverted, or diagonal canted) to sculpt wall shadows.',
     gallery: [
-      '/images/noctra-luna-sconce.jpg',
-      '/images/craftsmanship-detail.jpg',
-      '/images/living-space-dusk.jpg',
+      getAssetUrl('images/noctra-luna-sconce.jpg'),
+      getAssetUrl('images/craftsmanship-detail.jpg'),
+      getAssetUrl('images/living-space-dusk.jpg'),
     ],
   },
   {
@@ -249,7 +251,7 @@ export const PRODUCTS: Product[] = [
         id: 'basalt-brass',
         name: 'Charcoal Basalt & Brass',
         colorCode: '#1E1F1E',
-        image: '/images/noctra-solis-floor.jpg',
+        image: getAssetUrl('images/noctra-solis-floor.jpg'),
         material: 'Rough-hewn split basalt base with aged patinated brass mast',
       },
     ],
@@ -258,9 +260,9 @@ export const PRODUCTS: Product[] = [
     editorialNote:
       'Each base is sourced from volcanic basalt quarries and chisel-dressed entirely by hand.',
     gallery: [
-      '/images/noctra-solis-floor.jpg',
-      '/images/craftsmanship-detail.jpg',
-      '/images/living-space-dusk.jpg',
+      getAssetUrl('images/noctra-solis-floor.jpg'),
+      getAssetUrl('images/craftsmanship-detail.jpg'),
+      getAssetUrl('images/living-space-dusk.jpg'),
     ],
   },
 ];

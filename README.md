@@ -1,5 +1,7 @@
 # NOCTRA — Sculptural Lighting Brand Website
 
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Website-DDBA87?style=for-the-badge&logo=github&logoColor=101110)](https://0kaveennimsara0.github.io/lightning_product_website/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF.svg?logo=vite&logoColor=white)](https://vite.dev/)
@@ -7,6 +9,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 > **NOCTRA** is an open-source, art-directed concept website for a luxury architectural lighting brand. Designed for quiet, thoughtfully considered spaces, it pairs oversized display typography, brutalist bronze and stone materiality, warm 2400K illumination, and deliberate negative space.
+>
+> 🔗 **Live URL**: [https://0kaveennimsara0.github.io/lightning_product_website/](https://0kaveennimsara0.github.io/lightning_product_website/)
 
 ---
 
