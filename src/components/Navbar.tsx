@@ -18,18 +18,25 @@ export const Navbar: React.FC = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#101110]/80 backdrop-blur-md border-b border-[rgba(243,237,226,0.08)] transition-all duration-300">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Wordmark */}
+        {/* Wordmark & Brand Emblem */}
         <Link
           to="/"
-          className="group flex flex-col items-start focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DDBA87]"
+          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DDBA87]"
           aria-label="NOCTRA Homepage"
         >
-          <span className="font-display tracking-[0.25em] text-xl font-bold text-[#F3EDE2] group-hover:text-[#DDBA87] transition-colors uppercase">
-            NOCTRA
-          </span>
-          <span className="text-[9px] tracking-[0.35em] text-[#7A7771] uppercase -mt-1 font-mono">
-            Sculptural Light
-          </span>
+          {/* Custom Sculptural Brand Icon */}
+          <div className="w-8 h-8 rounded-sm bg-[#161816] border border-[#DDBA87]/30 flex items-center justify-center group-hover:border-[#DDBA87] transition-colors relative overflow-hidden">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#DDBA87] shadow-[0_0_10px_#DDBA87] group-hover:scale-110 transition-transform" />
+            <span className="absolute bottom-0 w-3 h-1 bg-[#7A7771]" />
+          </div>
+          <div className="flex flex-col items-start">
+            <span className="font-display tracking-[0.25em] text-xl font-bold text-[#F3EDE2] group-hover:text-[#DDBA87] transition-colors uppercase">
+              NOCTRA
+            </span>
+            <span className="text-[9px] tracking-[0.35em] text-[#7A7771] uppercase -mt-1 font-mono">
+              Sculptural Light
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav Links */}

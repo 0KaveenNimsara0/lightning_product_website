@@ -8,9 +8,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-[rgba(243,237,226,0.08)]">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
-            <span className="font-display tracking-[0.25em] text-2xl font-bold text-[#F3EDE2] uppercase">
-              NOCTRA
-            </span>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-sm bg-[#161816] border border-[#DDBA87]/30 flex items-center justify-center relative overflow-hidden">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDBA87] shadow-[0_0_10px_#DDBA87]" />
+                <span className="absolute bottom-0 w-3 h-1 bg-[#7A7771]" />
+              </div>
+              <span className="font-display tracking-[0.25em] text-2xl font-bold text-[#F3EDE2] uppercase">
+                NOCTRA
+              </span>
+            </div>
             <p className="text-sm text-[#B7B3AB] max-w-sm font-light leading-relaxed">
               Sculptural illumination engineered for quiet, architecturally considered spaces. Hand-finished bronze, cold patinas, and 2400K celestial warmth.
             </p>
