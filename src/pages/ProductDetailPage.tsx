@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, ArrowUpRight, Check, Shield, Truck } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { useBag } from '../context/BagContext';
@@ -230,76 +230,99 @@ export const ProductDetailPage: React.FC = () => {
                 </button>
               </div>
 
-              {activeTab === 'details' && (
-                <div className="space-y-3 text-xs text-[#B7B3AB] font-light leading-relaxed">
-                  <p>{product.description}</p>
-                  <p className="border-l-2 border-[#DDBA87]/50 pl-3 text-[#F3EDE2] italic">
-                    {product.editorialNote}
-                  </p>
-                  <div className="pt-2">
-                    <span className="font-mono text-[10px] text-[#7A7771] uppercase block mb-1">
-                      Composed Materials:
-                    </span>
-                    <ul className="list-disc list-inside space-y-1 text-[#F3EDE2]">
-                      {product.materials.map(m => (
-                        <li key={m}>{m}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'specs' && (
-                <div className="grid grid-cols-1 divide-y divide-[rgba(243,237,226,0.06)] text-xs">
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Illumination</span>
-                    <span className="text-[#F3EDE2] text-right">{product.specifications.illumination}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Color Temperature</span>
-                    <span className="text-[#DDBA87] text-right font-mono">{product.specifications.colorTemp}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Dimming Protocol</span>
-                    <span className="text-[#F3EDE2] text-right">{product.specifications.dimming}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Voltage Input</span>
-                    <span className="text-[#F3EDE2] text-right">{product.specifications.voltage}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Compliance</span>
-                    <span className="text-[#F3EDE2] text-right">{product.specifications.certification}</span>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'dimensions' && (
-                <div className="grid grid-cols-1 divide-y divide-[rgba(243,237,226,0.06)] text-xs">
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Overall Height</span>
-                    <span className="text-[#F3EDE2] font-mono">{product.dimensions.height}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Footprint Width</span>
-                    <span className="text-[#F3EDE2] font-mono">{product.dimensions.width}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Depth</span>
-                    <span className="text-[#F3EDE2] font-mono">{product.dimensions.depth}</span>
-                  </div>
-                  <div className="py-2 flex justify-between">
-                    <span className="text-[#7A7771]">Net Mass</span>
-                    <span className="text-[#F3EDE2] font-mono">{product.dimensions.weight}</span>
-                  </div>
-                  {product.dimensions.cordLength && (
-                    <div className="py-2 flex justify-between">
-                      <span className="text-[#7A7771]">Cable Length</span>
-                      <span className="text-[#F3EDE2] font-mono">{product.dimensions.cordLength}</span>
+              <AnimatePresence mode="wait">
+                {activeTab === 'details' && (
+                  <motion.div
+                    key="details"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="space-y-3 text-xs text-[#B7B3AB] font-light leading-relaxed"
+                  >
+                    <p>{product.description}</p>
+                    <p className="border-l-2 border-[#DDBA87]/50 pl-3 text-[#F3EDE2] italic">
+                      {product.editorialNote}
+                    </p>
+                    <div className="pt-2">
+                      <span className="font-mono text-[10px] text-[#7A7771] uppercase block mb-1">
+                        Composed Materials:
+                      </span>
+                      <ul className="list-disc list-inside space-y-1 text-[#F3EDE2]">
+                        {product.materials.map(m => (
+                          <li key={m}>{m}</li>
+                        ))}
+                      </ul>
                     </div>
-                  )}
-                </div>
-              )}
+                  </motion.div>
+                )}
+
+                {activeTab === 'specs' && (
+                  <motion.div
+                    key="specs"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="grid grid-cols-1 divide-y divide-[rgba(243,237,226,0.06)] text-xs"
+                  >
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Illumination</span>
+                      <span className="text-[#F3EDE2] text-right">{product.specifications.illumination}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Color Temperature</span>
+                      <span className="text-[#DDBA87] text-right font-mono">{product.specifications.colorTemp}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Dimming Protocol</span>
+                      <span className="text-[#F3EDE2] text-right">{product.specifications.dimming}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Voltage Input</span>
+                      <span className="text-[#F3EDE2] text-right">{product.specifications.voltage}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Compliance</span>
+                      <span className="text-[#F3EDE2] text-right">{product.specifications.certification}</span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'dimensions' && (
+                  <motion.div
+                    key="dimensions"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="grid grid-cols-1 divide-y divide-[rgba(243,237,226,0.06)] text-xs"
+                  >
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Overall Height</span>
+                      <span className="text-[#F3EDE2] font-mono">{product.dimensions.height}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Footprint Width</span>
+                      <span className="text-[#F3EDE2] font-mono">{product.dimensions.width}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Depth</span>
+                      <span className="text-[#F3EDE2] font-mono">{product.dimensions.depth}</span>
+                    </div>
+                    <div className="py-2 flex justify-between">
+                      <span className="text-[#7A7771]">Net Mass</span>
+                      <span className="text-[#F3EDE2] font-mono">{product.dimensions.weight}</span>
+                    </div>
+                    {product.dimensions.cordLength && (
+                      <div className="py-2 flex justify-between">
+                        <span className="text-[#7A7771]">Cable Length</span>
+                        <span className="text-[#F3EDE2] font-mono">{product.dimensions.cordLength}</span>
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
           </div>

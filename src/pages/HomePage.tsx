@@ -5,6 +5,7 @@ import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import { PRODUCTS, BRAND_STORY } from '../data/products';
 import { useBag } from '../context/BagContext';
 import { getAssetUrl } from '../lib/utils';
+import { Reveal } from '../components/Reveal';
 
 export const HomePage: React.FC = () => {
   const { addItem } = useBag();
@@ -198,19 +199,21 @@ export const HomePage: React.FC = () => {
       {/* 2. CONCISE BRAND STATEMENT (GENEROUS SPACING & REFINED RESTRAINT)          */}
       {/* ========================================================================= */}
       <section id="manifesto" className="py-28 lg:py-36 px-6 max-w-5xl mx-auto text-center">
-        <span className="text-xs uppercase font-mono tracking-[0.3em] text-[#DDBA87] block mb-6">
-          Architectural Philosophy
-        </span>
-        <blockquote className="font-display text-2xl sm:text-3xl lg:text-4xl font-light text-[#F3EDE2] leading-relaxed tracking-tight">
-          "{BRAND_STORY.manifesto}"
-        </blockquote>
-        <div className="mt-8 flex items-center justify-center space-x-4 text-xs font-mono text-[#7A7771] uppercase tracking-widest">
-          <span>Kyoto Studio</span>
-          <span>•</span>
-          <span>Cast by Hand</span>
-          <span>•</span>
-          <span>2400K Ambient Comfort</span>
-        </div>
+        <Reveal direction="up" distance={30}>
+          <span className="text-xs uppercase font-mono tracking-[0.3em] text-[#DDBA87] block mb-6">
+            Architectural Philosophy
+          </span>
+          <blockquote className="font-display text-2xl sm:text-3xl lg:text-4xl font-light text-[#F3EDE2] leading-relaxed tracking-tight">
+            "{BRAND_STORY.manifesto}"
+          </blockquote>
+          <div className="mt-8 flex items-center justify-center space-x-4 text-xs font-mono text-[#7A7771] uppercase tracking-widest">
+            <span>Kyoto Studio</span>
+            <span>•</span>
+            <span>Cast by Hand</span>
+            <span>•</span>
+            <span>2400K Ambient Comfort</span>
+          </div>
+        </Reveal>
       </section>
 
       {/* ========================================================================= */}
@@ -321,19 +324,21 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Large detail macro image */}
-          <div className="lg:col-span-7 relative group overflow-hidden border border-[rgba(243,237,226,0.08)]">
-            <img
-              src={getAssetUrl('images/craftsmanship-detail.jpg')}
-              alt="Artisanal cast bronze texture and hand-chiseled brass seam"
-              className="w-full h-[480px] lg:h-[580px] object-cover filter contrast-[1.05] brightness-95 group-hover:scale-105 transition-transform duration-1000"
-            />
-            <div className="absolute bottom-4 left-4 p-3 bg-[#101110]/85 backdrop-blur-sm border border-[rgba(243,237,226,0.1)] text-[10px] font-mono tracking-widest text-[#B7B3AB] uppercase">
-              Macro Study: Hand-chiseled seam 0.4mm tolerance
+          <Reveal direction="left" distance={40} className="lg:col-span-7">
+            <div className="relative group overflow-hidden border border-[rgba(243,237,226,0.08)]">
+              <img
+                src={getAssetUrl('images/craftsmanship-detail.jpg')}
+                alt="Artisanal cast bronze texture and hand-chiseled brass seam"
+                className="w-full h-[480px] lg:h-[580px] object-cover filter contrast-[1.05] brightness-95 group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div className="absolute bottom-4 left-4 p-3 bg-[#101110]/85 backdrop-blur-sm border border-[rgba(243,237,226,0.1)] text-[10px] font-mono tracking-widest text-[#B7B3AB] uppercase">
+                Macro Study: Hand-chiseled seam 0.4mm tolerance
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Construction Notes & Technical Specs */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal direction="right" distance={40} className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#DDBA87]">
                 Materiality & Honor
@@ -364,12 +369,13 @@ export const HomePage: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/collection"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#F3EDE2] hover:text-[#DDBA87] transition-colors"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#F3EDE2] hover:text-[#DDBA87] transition-colors group"
               >
-                Inspect All Editions <ArrowUpRight className="w-4 h-4" />
+                <span>Inspect All Editions</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
         </div>
       </section>
@@ -379,41 +385,45 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <section id="spaces" className="relative py-24 px-6 lg:px-12 border-t border-[rgba(243,237,226,0.08)] bg-[#101110]">
         <div className="max-w-7xl mx-auto space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#DDBA87]">
-                Atmospheric Context
+          <Reveal direction="up" distance={20}>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#DDBA87]">
+                  Atmospheric Context
+                </span>
+                <h2 className="font-display text-3xl font-light text-[#F3EDE2] mt-1">
+                  Quietude at Dusk
+                </h2>
+              </div>
+              <span className="text-xs font-mono text-[#7A7771] uppercase tracking-wider">
+                Private Residence, Hakone
               </span>
-              <h2 className="font-display text-3xl font-light text-[#F3EDE2] mt-1">
-                Quietude at Dusk
-              </h2>
             </div>
-            <span className="text-xs font-mono text-[#7A7771] uppercase tracking-wider">
-              Private Residence, Hakone
-            </span>
-          </div>
+          </Reveal>
 
-          <div className="relative w-full h-[500px] lg:h-[650px] overflow-hidden border border-[rgba(243,237,226,0.08)] group">
-            <img
-              src={getAssetUrl('images/living-space-dusk.jpg')}
-              alt="NOCTRA KORA lamp in quiet architectural dusk interior"
-              className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-1000"
-            />
-            {/* Subtle Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101110]/80 via-transparent to-transparent pointer-events-none" />
-            
-            <div className="absolute bottom-8 left-8 right-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-light text-[#F3EDE2]">
-              <p className="max-w-md bg-[#101110]/75 backdrop-blur-md p-4 border border-[rgba(243,237,226,0.08)]">
-                "Light is not merely illumination; it is the boundary between chaos and contemplative stillness."
-              </p>
-              <Link
-                to="/product/kora-table-lamp"
-                className="self-start sm:self-auto px-5 py-3 bg-[#1B1D1B]/90 backdrop-blur-md border border-[#DDBA87] text-[#DDBA87] hover:bg-[#DDBA87] hover:text-[#101110] transition-colors uppercase tracking-[0.2em] text-[11px]"
-              >
-                Discover KORA
-              </Link>
+          <Reveal direction="up" distance={30} delay={0.1}>
+            <div className="relative w-full h-[500px] lg:h-[650px] overflow-hidden border border-[rgba(243,237,226,0.08)] group">
+              <img
+                src={getAssetUrl('images/living-space-dusk.jpg')}
+                alt="NOCTRA KORA lamp in quiet architectural dusk interior"
+                className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-1000"
+              />
+              {/* Subtle Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#101110]/80 via-transparent to-transparent pointer-events-none" />
+              
+              <div className="absolute bottom-8 left-8 right-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-light text-[#F3EDE2]">
+                <p className="max-w-md bg-[#101110]/75 backdrop-blur-md p-4 border border-[rgba(243,237,226,0.08)]">
+                  "Light is not merely illumination; it is the boundary between chaos and contemplative stillness."
+                </p>
+                <Link
+                  to="/product/kora-table-lamp"
+                  className="self-start sm:self-auto px-5 py-3 bg-[#1B1D1B]/90 backdrop-blur-md border border-[#DDBA87] text-[#DDBA87] hover:bg-[#DDBA87] hover:text-[#101110] transition-colors uppercase tracking-[0.2em] text-[11px]"
+                >
+                  Discover KORA
+                </Link>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

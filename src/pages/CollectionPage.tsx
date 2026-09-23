@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowUpDown } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { useBag } from '../context/BagContext';
@@ -113,14 +114,20 @@ export const CollectionPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-12">
-            {filteredProducts.map((product) => {
-              const primaryFinish = product.finishes[0];
-              return (
-                <div
-                  key={product.id}
-                  className="group bg-[#161816] border border-[rgba(243,237,226,0.08)] hover:border-[#DDBA87]/40 transition-all duration-300 flex flex-col justify-between p-8"
-                >
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-12">
+            <AnimatePresence>
+              {filteredProducts.map((product) => {
+                const primaryFinish = product.finishes[0];
+                return (
+                  <motion.div
+                    key={product.id}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="group bg-[#161816] border border-[rgba(243,237,226,0.08)] hover:border-[#DDBA87]/40 transition-all duration-300 flex flex-col justify-between p-8"
+                  >
                   {/* Top Bar: Category & Finishes Available */}
                   <div className="flex items-center justify-between pb-6 border-b border-[rgba(243,237,226,0.05)]">
                     <span className="text-[10px] font-mono tracking-widest text-[#7A7771] uppercase">
@@ -190,10 +197,11 @@ export const CollectionPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </AnimatePresence>
+        </motion.div>
         )}
       </div>
     </div>
