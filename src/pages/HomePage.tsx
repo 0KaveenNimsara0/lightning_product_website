@@ -32,17 +32,17 @@ export const HomePage: React.FC = () => {
         {/* LAYER 1: OVERSIZED WARM HEADLINE FRAGMENTS (BEHIND THE LAMP) */}
         <div className="hidden lg:block absolute inset-0 pointer-events-none z-10 select-none overflow-hidden">
           {/* Top fragment: "Light, made" */}
-          <div className="absolute top-[18%] left-[6%] font-display text-[9vw] leading-[0.85] font-light tracking-tight text-[#DDBA87]/35 whitespace-nowrap">
+          <div className="absolute top-[16%] left-[4%] font-display text-[8.5vw] leading-[0.9] font-light tracking-tight text-[#DDBA87]/30 whitespace-nowrap">
             Light, made
           </div>
-          {/* Lower fragment: "personal." */}
-          <div className="absolute bottom-[16%] right-[6%] font-display text-[9.5vw] leading-[0.85] font-light tracking-tight text-[#DDBA87]/35 whitespace-nowrap text-right">
+          {/* Lower fragment: "personal." - elevated well above bottom controls and Explore Lamp button */}
+          <div className="absolute bottom-[24%] right-[4%] font-display text-[8.5vw] leading-[0.9] font-light tracking-tight text-[#DDBA87]/30 whitespace-nowrap text-right">
             personal.
           </div>
         </div>
 
-        {/* LAYER 2: ASYMMETRICAL EDITORIAL COPY (NEGATIVE SPACE LEFT & LOWER-RIGHT) */}
-        <div className="hidden lg:flex absolute top-36 left-12 z-25 max-w-xs flex-col space-y-4">
+        {/* LAYER 2: ASYMMETRICAL EDITORIAL COPY (LOWER ON THE SAME LEFT SIDE) */}
+        <div className="hidden lg:flex absolute top-[52%] left-8 -translate-y-1/2 z-25 max-w-[280px] flex-col space-y-3 bg-[#101110]/50 backdrop-blur-[3px] p-3 border-l border-[#DDBA87]/30">
           <div className="flex items-center space-x-2 text-[10px] font-mono tracking-[0.25em] text-[#DDBA87] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#DDBA87] animate-pulse" />
             <span>Nº 01 / Monolith Series</span>
@@ -50,29 +50,29 @@ export const HomePage: React.FC = () => {
           <p className="text-xs text-[#B7B3AB] leading-relaxed font-light">
             Sculptural presence forged in bronze and volcanic stone. Designed to illuminate quiet contemplative rituals without visual glare.
           </p>
-          <div className="text-[11px] text-[#7A7771] font-mono">
+          <div className="text-[11px] text-[#7A7771] font-mono pt-1">
             Origin: Studio Foundry, Kyoto & Oslo
           </div>
         </div>
 
         {/* LAYER 3: DOMINANT PRODUCT IMAGE IN THE CENTER */}
-        <div className="relative z-20 flex-1 flex items-center justify-center my-6 lg:my-0">
-          <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[560px] aspect-square flex items-center justify-center">
+        <div className="relative z-20 flex-1 flex items-center justify-center my-4 lg:my-0">
+          <div className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] aspect-square flex items-center justify-center">
             {/* Grounding Shadow */}
             <div
-              className="absolute bottom-6 w-[80%] h-12 bg-black/80 blur-2xl rounded-full -z-10"
+              className="absolute bottom-4 w-[75%] h-14 bg-black/90 blur-2xl rounded-full -z-10"
               aria-hidden="true"
             />
 
-            {/* Central Isolated Lamp Image */}
+            {/* Central Isolated Lamp Image with clean mask blending */}
             <motion.img
               key={selectedFinish.id}
-              initial={{ opacity: 0.4, scale: 0.98 }}
+              initial={{ opacity: 0.5, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
               src={selectedFinish.image}
               alt={`${heroProduct.name} in ${selectedFinish.name}`}
-              className="w-full h-full object-contain filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.9)] select-none pointer-events-none"
+              className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.9)] select-none pointer-events-none"
             />
 
             {/* LAYER 4: TWO RESTRAINED PRODUCT CALLOUT ANNOTATIONS (DESKTOP) */}
@@ -86,7 +86,7 @@ export const HomePage: React.FC = () => {
                   onClick={() =>
                     setActiveCallout(activeCallout === callout.id ? null : callout.id)
                   }
-                  className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#1B1D1B]/90 border border-[#DDBA87] text-[#DDBA87] hover:scale-110 transition-transform shadow-lg"
+                  className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#1B1D1B]/95 border border-[#DDBA87] text-[#DDBA87] hover:scale-110 transition-transform shadow-lg cursor-pointer"
                   aria-label={`View detail: ${callout.label}`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#DDBA87]" />
@@ -95,7 +95,7 @@ export const HomePage: React.FC = () => {
 
                 {/* Callout popover */}
                 <div
-                  className={`absolute left-8 top-1/2 -translate-y-1/2 w-64 p-3 bg-[#1B1D1B]/95 backdrop-blur-md border border-[rgba(243,237,226,0.12)] text-left shadow-2xl transition-all duration-300 pointer-events-none ${
+                  className={`absolute left-8 top-1/2 -translate-y-1/2 w-64 p-3.5 bg-[#1B1D1B]/95 backdrop-blur-md border border-[rgba(243,237,226,0.12)] text-left shadow-2xl transition-all duration-300 pointer-events-none z-40 ${
                     activeCallout === callout.id
                       ? 'opacity-100 translate-x-0'
                       : 'opacity-0 -translate-x-2'
