@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2D6" />
+      <stop offset="45%" stop-color="#DDBA87" />
+      <stop offset="75%" stop-color="#B88A44" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#101110" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blurFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1" />
+    </filter>
+  </defs>
+  <!-- Dark background circular badge -->
+  <rect width="32" height="32" rx="7" fill="#101110" />
+  
+  <!-- Subtle warm glow aura -->
+  <circle cx="16" cy="11" r="9" fill="url(#glow)" filter="url(#blurFilter)" opacity="0.6" />
+  
+  <!-- Sculptural glowing orb -->
+  <circle cx="16" cy="11" r="5.5" fill="#FFF4DE" stroke="#DDBA87" stroke-width="0.8" />
+  
+  <!-- Monolithic brutalist bronze pedestal -->
+  <path d="M13 16.5 H19 V25.5 H13 Z" fill="#242220" stroke="#DDBA87" stroke-width="0.75" />
+  
+  <!-- Asymmetric brass inlay / detail -->
+  <line x1="14.5" y1="18" x2="14.5" y2="23" stroke="#DDBA87" stroke-width="0.75" stroke-linecap="round" />
+  
+  <!-- Basalt stone plinth -->
+  <path d="M10.5 25.5 H21.5 L20.5 28.5 H11.5 Z" fill="#181918" stroke="#DDBA87" stroke-width="0.6" />
+</svg>
